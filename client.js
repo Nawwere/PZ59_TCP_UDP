@@ -66,7 +66,11 @@ async function main() {
   const udp = await sendUdp(messages);
   // TODO 3: вычислите количество неподтверждённых сообщений для каждого протокола.
   // TODO 4: выведите две строки: TCP: X/8, UDP: Y/8, и объясните различие.
-  console.log("Получено подтверждений: TCP=" + tcp + ", UDP=" + udp);
+  const tcpMissing = messages.length - tcp;
+  const udpMissing = messages.length - udp;
+  console.log("TCP: " + tcp + "/" + messages.length + ", без ACK: " + tcpMissing);
+  console.log("UDP: " + udp + "/" + messages.length + ", без ACK: " + udpMissing);
+  console.log("Сервер намеренно не отвечает на каждое четвёртое UDP-сообщение. Отсутствие ACK не доказывает потерю пакета.");
 }
 main().catch((error) => {
   console.error(error.message);
