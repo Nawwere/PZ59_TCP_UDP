@@ -52,7 +52,7 @@ function sendUdp(items) {
     socket.bind(0, HOST, () => {
       // TODO 2: отправьте все элементы items через socket.send().
       // Используйте UDP_PORT и HOST; сервер отвечает ACK для части сообщений.
-      console.log("UDP: допишите отправку сообщений (TODO 2)");
+      items.forEach((item) => socket.send(item, UDP_PORT, HOST));
       setTimeout(() => {
         socket.close();
         resolve(acknowledgements.size);
