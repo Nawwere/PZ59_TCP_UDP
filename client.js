@@ -20,7 +20,7 @@ function sendTcp(items) {
     socket.on("connect", () => {
       // TODO 1: отправьте каждое сообщение через socket.write.
       // В конце каждого сообщения нужен символ перевода строки \n.
-      console.log("TCP: допишите отправку сообщений (TODO 1)");
+      items.forEach((item) => socket.write(item + "\n"));
     });
     socket.on("data", (chunk) => {
       buffer += chunk;
